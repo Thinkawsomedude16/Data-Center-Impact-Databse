@@ -1,106 +1,132 @@
-# Otzar — The Orthodox Web Directory
+# Data Center Impact Database
 
-A browsable directory of resources across the Orthodox & Orthodox-adjacent world —
-study texts, halacha, shiurim, kashrus, heritage, and outreach — spanning many
-traditions and nine interface languages (English, Hebrew, Yiddish, Russian, French,
-Spanish, Portuguese, Ladino & Ge'ez).
+An interactive, single-file database tracking the documented impacts of data centers
+worldwide — electricity, water, health, pollution, economics, grid strain, regulation,
+and community response.
 
-**Live site:** _enable GitHub Pages, then put your link here_
-(e.g. `https://YOURNAME.github.io/orthodox-web-directory/`)
-
----
-
-## What's here
-
-| File | What it is |
-|------|------------|
-| `index.html` | The directory app. Loads its data from `data/full-data.json` at runtime. |
-| `data/full-data.json` | The dataset — every resource, tradition, text, and authority. **Edit this to update the directory.** |
-| `data/schema.json` | The JSON Schema (Draft 2020-12) the data conforms to — the data model / contract. |
-| `build_full.py` | The builder script that generates `data/full-data.json`. The source of truth for the data. |
-
-Current dataset: **117 resources · 24 traditions · 20 texts · 35 authorities.**
+**[→ View the live database](https://YOUR-USERNAME.github.io/data-center-impact-database/)**
+*(update this link after enabling GitHub Pages — see [Deploying](#deploying) below)*
 
 ---
 
-## Viewing it
+## What this is
 
-The directory is a single static page. Because `index.html` loads its data with
-`fetch()`, it must be served over `http(s)://` — **not** opened by double-clicking
-the local file (browsers block local file reads).
+A research reference built from **160 sourced findings** drawn from **132 distinct
+sources**. Every finding names its source, labels the source type, and links to the
+original.
 
-- **Hosted (recommended):** see *Publishing with GitHub Pages* below.
-- **Locally, for testing:** run a tiny web server in this folder and open the address it prints:
-  ```bash
-  python3 -m http.server 8000
-  # then visit http://localhost:8000
-  ```
+The whole thing is one self-contained HTML file. No build step, no dependencies, no
+server, no tracking, and no network calls — open it in a browser and it works, including
+offline.
 
----
+**Last updated:** 2026-07-19
 
-## Updating the directory
+## Coverage
 
-Two ways, depending on how much you're changing:
+| Focus area | Mapped locations | What it covers |
+|---|---|---|
+| **United States** | 13 | Major hubs, notable projects, state policy (incl. New York's first statewide moratorium) |
+| **European Union** | 8 | EU institutions, the Energy Efficiency Directive, national policy, Ireland's grid bottleneck |
+| **China** | 8 | All eight national computing hubs and the "East Data West Computing" strategy |
+| **Australia** | 6 | Hubs, the federal Expectations framework, AEMO "phantom demand" |
+| **Michigan** | 4 + 35 | Deepest state-level detail: projects, 35 moratorium communities, county boundaries |
 
-1. **Quick edit (one entry):** edit `data/full-data.json` directly, commit, push.
-   The live site reflects it immediately.
-2. **Larger changes (recommended):** edit `build_full.py`, then regenerate:
-   ```bash
-   python3 build_full.py        # rewrites data/full-data.json
-   ```
-   Commit both files.
+Additional findings cover Asia-Pacific, the Middle East and North Africa, Latin America,
+Africa, the UK, and global aggregates.
 
-> **Keep `build_full.py` as the source of truth.** If you hand-edit
-> `data/full-data.json` and later re-run the builder, the builder will overwrite
-> your hand edits. Make lasting changes in `build_full.py`.
+## Features
 
-### Validating before you publish
+- **Category browsing** across 13 impact dimensions, with full-text search and a
+  geography filter
+- **Five interactive maps**, each with zoom, pan, and hover/click detail cards that link
+  straight to sources
+- **Independent map layers** — on the Michigan map, toggle projects, moratorium
+  communities, and county boundaries separately
+- **Sources directory** listing every cited source grouped by type
+- **Water Analysis** — an interactive breakdown of US data-center water use by cooling
+  method (WUE spectrum), a facility calculator, direct-vs-indirect water, the efficiency
+  trend over time, and national scale in context
+- **"Not Completed" archive** — 9 projects that were cancelled, blocked, withdrawn, or
+  stalled, tagged by outcome so a court-voided rezoning reads differently from a quiet
+  developer withdrawal
 
-A standalone schema validator (e.g. [Ajv](https://ajv.js.org/) or Python's
-`jsonschema`) can check `data/full-data.json` against `data/schema.json`.
-The builder also enforces referential integrity (every tradition/text/authority
-reference must resolve) when it runs.
+## Sourcing standards
 
----
+Findings come from government agencies, national laboratories, regulators, grid
+operators, universities, peer-reviewed journals, and think tanks. Regional journalism and
+trackers are included where they are the only available record — always labeled as such,
+never presented as primary sourcing. **Wikipedia is excluded by design.**
 
-## Publishing with GitHub Pages
+Where sources disagree, the database presents the range rather than picking a number.
+China's projected 2030 demand, for example, appears as 277–500 TWh because that spread
+reflects genuine uncertainty.
 
-1. Push this repository to GitHub.
-2. In the repo: **Settings → Pages**.
-3. Under *Build and deployment → Source*, choose **Deploy from a branch**,
-   pick your branch (e.g. `main`) and the `/ (root)` folder, and save.
-4. After a minute, your site is live at
-   `https://YOURNAME.github.io/REPONAME/`.
+## Known limitations
 
-**Share that Pages URL** — it shows the working directory. The repository URL
-(`github.com/...`) only shows the raw code, not the running app.
+Stated plainly, because a research tool that hides its weak spots is worse than useless:
 
----
+- **Map geometry is simplified.** Outlines and county borders are recognizable and
+  correctly proportioned, but smoother than survey-accurate at maximum zoom.
+- **Policy markers sit at representative points.** A statewide or national policy is
+  anchored at the capital, not at a specific facility.
+- **Aggregate counts exceed mapped items.** Reporting cites 50+ Michigan communities with
+  moratoria; 35 are individually verified with coordinates here. That gap is real and
+  unresolved in public sources.
+- **Some entries are single-source** and flagged accordingly in the interface.
+- **The "not completed" archive leans on journalism and trackers**, because operators
+  announce launches loudly and abandonments quietly. Many headline "cancellations" were
+  early-stage speculative rezonings, not capitalized builds — the archive says so up
+  front.
+- **Regional sourcing quality varies.** Australia rests largely on AEMO and CSIRO
+  directly; China relies more on Western analysis of Chinese policy than on Chinese
+  primary sources.
 
-## Accepting corrections from others
+## Deploying
 
-Because the data lives in a plain JSON file under version control, anyone can
-propose a fix via a **pull request** (editing `data/full-data.json`), or flag
-something via an **issue**. You review and merge. Each change is tracked and
-reversible.
+The repository is ready for GitHub Pages:
 
----
+1. Push to GitHub.
+2. Go to **Settings → Pages**.
+3. Under **Source**, select your branch and the **`/docs`** folder.
+4. Save. Your site publishes at `https://YOUR-USERNAME.github.io/REPO-NAME/`.
+5. Update the link at the top of this README.
 
-## Notes & caveats
+`index.html` at the repo root and `docs/index.html` are identical copies — the root one
+so people can download a single file, the `docs` one so Pages can serve it.
 
-- **Verification:** each resource carries a `verification.status`
-  (`verified-live`, `unconfirmed`, `not-checked`, `dead`) and, where checked, a date.
-  These reflect link checks at a point in time, not a permanent guarantee.
-- **Sensitive categories:** emerging/returning communities (Bnei Anusim, Bnei Menashe)
-  are represented as *communities and the organizations serving them*, not as
-  rulings on halachic status, which are debated.
-- **Coverage is uneven by design:** some groups (e.g. internet-cautious Hasidic
-  dynasties) have little web presence, so their thin coverage reflects reality.
-- Data quality benefits from review by people close to these communities.
+## Local use
 
----
+No installation needed. Clone or download, then open `index.html` in any modern browser.
+You can also email the file, put it on a shared drive, or run it from a USB stick.
+
+## Privacy and dependencies
+
+The file makes **no API calls and no programmatic network requests** — no `fetch`, no
+`XMLHttpRequest`, no external scripts or stylesheets, no analytics, no cookies, no
+local storage.
+
+Two things touch the network, neither of them automatic data collection: small favicon
+images in the Sources directory load from Google's public favicon service (sending only
+the already-public domain name of a cited source), and source links open in a new tab
+when you click them. Offline, favicons degrade gracefully to lettered tiles and
+everything else works normally.
+
+## Updating the data
+
+All content lives in a `DC_DATA` object inside the single HTML file, alongside the
+projected map geometry. To add a finding, add an object to the `records` array with
+`category`, `topic`, `finding`, `geography`, `year`, `source`, `sourceType`, and `url`,
+then add a matching entry to `SOURCE_TITLES`.
+
+The interface includes a scan scheduler panel, but it is display-only and its manual
+button is deliberately disabled: the file has no network layer, so scans are performed
+externally and their results written into the dataset.
 
 ## License
 
-See `LICENSE`. The code is offered under the MIT License. The dataset is
-descriptive/factual; please verify entries before relying on them.
+Code is released under the [MIT License](LICENSE).
+
+The findings summarize and cite third-party sources; each remains the property of its
+publisher. Summaries here are written in original wording with attribution and links, and
+are intended as research reference under fair use. If you reuse this material, keep the
+citations intact and follow the original publishers' terms.
