@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2026 the directory maintainer(s)
+Copyright (c) 2026 Data Center Impact Database contributors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,3 +19,20 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+NOTE ON DATA AND SOURCES
+
+The MIT License above applies to the code in this repository.
+
+The research findings presented in this database summarize material published by
+third parties — government agencies, national laboratories, regulators, grid
+operators, universities, peer-reviewed journals, think tanks, and news
+organizations. Those underlying works remain the property of their respective
+publishers and are subject to their own terms.
+
+Summaries in this database are written in original wording, attributed to their
+source, and linked to the original publication. They are provided as research
+reference. Anyone reusing this material should retain the attributions and
+source links and comply with the terms of the original publishers.
